@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 430" role="img" aria-labelledby="title desc">
+<title id="title">Docker: от Dockerfile к образу и работающим контейнерам</title>
+<desc id="desc">Dockerfile содержит FROM, RUN, COPY, CMD; docker build создаёт образ; docker run создаёт несколько контейнеров; docker pull загружает образ из Docker Hub.</desc>
+<rect width="1180" height="430" rx="18" fill="#f5f7fb"/>
+<text x="52" y="46" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#18314b">Docker: один образ — несколько контейнеров</text>
+<g font-family="Arial,sans-serif" fill="#102840">
+<rect x="44" y="90" width="230" height="210" rx="18" fill="#e2eafe" stroke="#5477b4" stroke-width="2"/>
+<text x="68" y="121" font-size="22" font-weight="bold">Dockerfile</text>
+<text x="67" y="161" font-family="monospace" font-size="18">FROM alpine</text>
+<text x="67" y="195" font-family="monospace" font-size="18">WORKDIR /work</text>
+<text x="67" y="229" font-family="monospace" font-size="18">COPY ...</text>
+<text x="67" y="263" font-family="monospace" font-size="18">RUN / CMD</text>
+<path d="M282 193 H395" stroke="#255bd4" stroke-width="5" fill="none"/>
+<path d="M387 182 L408 193 L387 204" fill="#255bd4"/>
+<text x="290" y="178" font-size="18" fill="#2355ad">docker build</text>
+<rect x="411" y="123" width="217" height="150" rx="18" fill="#d3f0e2" stroke="#31956c" stroke-width="2"/>
+<text x="436" y="161" font-size="23" font-weight="bold">Образ (image)</text>
+<text x="436" y="197" font-size="18">pm01-greeting:1.0</text>
+<text x="436" y="232" font-size="17">Слои, файлы,</text>
+<text x="436" y="254" font-size="17">команда запуска</text>
+<path d="M636 195 H719" stroke="#255bd4" stroke-width="5" fill="none"/>
+<path d="M708 184 L730 195 L708 206" fill="#255bd4"/>
+<text x="646" y="180" font-size="18" fill="#2355ad">docker run</text>
+<rect x="747" y="91" width="190" height="109" rx="18" fill="#ffecd0" stroke="#d08a31" stroke-width="2"/>
+<text x="765" y="125" font-size="21" font-weight="bold">Контейнер A</text>
+<text x="766" y="152" font-size="17">Процесс + слой</text>
+<text x="766" y="177" font-size="16">состояние: Up</text>
+<rect x="747" y="221" width="190" height="108" rx="18" fill="#ffecd0" stroke="#d08a31" stroke-width="2"/>
+<text x="765" y="255" font-size="21" font-weight="bold">Контейнер B</text>
+<text x="766" y="282" font-size="17">Тот же образ</text>
+<text x="766" y="306" font-size="16">состояние: Exited</text>
+<path d="M729 195 V273 H747" stroke="#255bd4" stroke-width="3" fill="none"/>
+<rect x="976" y="104" width="167" height="204" rx="18" fill="#e9e9fc" stroke="#8279c8" stroke-width="2"/>
+<text x="999" y="137" font-size="21" font-weight="bold">Docker Hub</text>
+<text x="993" y="169" font-size="16">Реестр образов</text>
+<text x="993" y="204" font-size="17">docker pull:</text>
+<text x="993" y="230" font-size="15">скачать образ</text>
+<text x="993" y="264" font-size="17">docker push:</text>
+<text x="993" y="290" font-size="15">публиковать</text>
+</g>
+<path d="M976 329 H526 V280" stroke="#8279c8" stroke-width="3" stroke-dasharray="8 7" fill="none"/>
+<path d="M516 290 L526 273 L536 290" fill="#8279c8"/>
+<text x="53" y="373" font-family="Arial,sans-serif" font-size="17" fill="#2a4357">Образ не равен контейнеру; docker pull не запускает сервис. Один образ можно запустить несколько раз.</text>
+<text x="53" y="402" font-family="Arial,sans-serif" font-size="16" fill="#506174">Docker Compose управляет сразу несколькими сервисами и изучается в следующей главе.</text>
+</svg>

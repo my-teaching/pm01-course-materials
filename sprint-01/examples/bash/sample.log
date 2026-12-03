@@ -1,0 +1,6 @@
+2026-12-01 09:00:00 INFO web server started
+2026-12-01 09:01:00 INFO GET /api/health 200
+2026-12-01 09:02:00 WARN GET /variants/EXAMPLE/ 404
+2026-12-01 09:03:00 ERROR upstream connection refused
+2026-12-01 09:04:00 INFO GET /api/health 200
+2026-12-01 09:05:00 WARN GET /api/unknown 404
