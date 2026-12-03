@@ -12,7 +12,7 @@
 
 ![Что происходит от Dockerfile до работающего контейнера](assets/docker-lifecycle.svg)
 
-## 2. Docker Engine, Docker CLI, Docker Desktop и Docker Hub — четыре разных понятия
+## 2. Docker Engine, Docker CLI, Docker Desktop, Docker Hub и Docker Compose — пять разных понятий
 
 | Понятие | Что делает | Как узнаём на практике |
 |---|---|---|
@@ -22,13 +22,70 @@
 | **Docker Hub** | Публичный реестр образов, откуда их можно скачать и куда можно публиковать свои | `docker pull nginx:stable-alpine` |
 | **Docker Compose** | Описывает несколько связанных сервисов в одном YAML-файле | `docker compose up -d` |
 
-**Docker Desktop не обязателен в Codespaces**: в нашем облачном окружении предусмотрен Docker-in-Docker. Docker Hub не запускает контейнеры на вашем ноутбуке, а предоставляет **образы** для скачивания.
+**Docker Desktop не нужен на личном компьютере, если вы работаете с Docker в Codespaces.** В этом случае Docker-команды выполняются в удалённой Linux-среде. Docker Hub не запускает контейнеры на вашем ноутбуке, а предоставляет **образы** для скачивания.
+
+### Docker в GitHub Codespaces: что такое Docker-in-Docker
+
+Codespace — это удалённая среда разработки: GitHub выделяет виртуальную машину с Linux, а рабочее окружение проекта запускается в контейнере разработки (**dev container**). Браузер или VS Code на вашем компьютере позволяет работать с этим окружением, в том числе через терминал.
+
+**Docker-in-Docker (DinD)** — способ запустить собственный Docker Engine внутри контейнера. В нашем случае это один из способов дать контейнеру разработки возможность создавать другие контейнеры, например с Nginx, Ubuntu или PostgreSQL. Отдельная виртуальная машина для каждого из них не создаётся: Linux-контейнеры используют ядро облачной Linux-машины.
+
+Упрощённая схема при использовании DinD:
+
+```text
+Ваш компьютер (Windows / Linux / macOS)
+    │ браузер или VS Code
+    ▼
+GitHub Codespaces — облачная Linux-VM
+    └── Dev container (рабочая среда проекта)
+        ├── Терминал: docker run / docker compose
+        └── Docker Engine (daemon)
+            ├── Контейнер Nginx
+            ├── Контейнер Node.js
+            └── Контейнер PostgreSQL
+```
+
+Когда вы вводите `docker run nginx:stable-alpine`, клиент Docker (CLI) отправляет запрос движку Docker Engine. Движок при необходимости скачивает образ из Docker Hub, создаёт контейнер и запускает его главный процесс. В Codespaces всё это происходит в облаке, а не на вашем ноутбуке.
+
+Существует и другой подход — **Docker-outside-of-Docker**: CLI внутри dev container обращается к Docker Engine, работающему вне этого контейнера, например через подключённый Unix-сокет. Для базовых команд разница почти незаметна, но для кибербезопасности она важна: доступ к движку Docker даёт широкие полномочия в соответствующей среде. Не следует самостоятельно подключать Docker-сокет, открывать Docker API в сети или запускать контейнеры с `--privileged` для обхода ошибок.
+
+Конкретный способ зависит от конфигурации Codespace. Для работы по практике достаточно, чтобы CLI и Engine были доступны. Наличие команды `docker` само по себе ещё не доказывает, что движок работает или что используется именно DinD.
+
+### Практика: первый запуск Docker в Codespaces
+
+1. Откройте личный репозиторий учебного стенда на GitHub. Нажмите **Code → Codespaces** и откройте существующий Codespace (или создайте новый, если его ещё нет).
+2. В редакторе откройте **Terminal → New Terminal**. Это терминал удалённой Linux-среды, а не PowerShell или Terminal вашего компьютера.
+3. Проверьте клиент, движок и Compose:
+
+```bash
+pwd
+docker version
+docker compose version
+```
+
+В выводе `docker version` должны быть разделы **Client** и **Server**. Если доступен только Client и появляется ошибка соединения, движок не отвечает. Наличие версии Compose проверяет сам плагин, но не заменяет проверку Engine.
+
+4. Запустите официальный тестовый образ:
+
+```bash
+docker run --rm hello-world
+docker image ls
+docker ps -a
+```
+
+При успешном запуске появится сообщение `Hello from Docker!`. Образ `hello-world` останется в списке образов, а тестовый контейнер завершится и будет удалён благодаря `--rm`. Поэтому его отсутствие в `docker ps -a` нормально. Эта проверка не изменяет файлы проекта и не запускает основной стенд.
+
+5. Если Docker не найден или Engine недоступен, проверьте, что терминал открыт именно в Codespaces, выполните `docker context show` (если CLI установлен) и попробуйте остановить и снова запустить Codespace через GitHub. Если проблема сохраняется, сообщите преподавателю и приложите вывод `docker version`. Устанавливать Docker Desktop на ноутбук для устранения ошибки в облачной среде не нужно.
+
+Настройка Docker внутри dev container относится к подготовке окружения. Например, для DinD можно использовать [официальную Dev Container Feature docker-in-docker](https://github.com/devcontainers/features/tree/main/src/docker-in-docker) в конфигурации `.devcontainer/devcontainer.json`. Если Docker уже работает, менять конфигурацию для этого упражнения не требуется.
+
+Когда тест пройден, переходите к запуску Ubuntu и Nginx в разделах 5–6. Для веб-сервера в Codespaces используйте вкладку **Ports** и оставляйте видимость порта **Private**.
 
 Подробный алгоритм установки и диагностики для каждой ОС: **[Windows, Linux и macOS](guides/docker-installation.md)**.
 
 ### Какой вариант установки выбрать
 
-- **GitHub Codespaces (рекомендуемый для учебного стенда):** ничего локально не устанавливайте; в терминале проверьте `docker version` и `docker compose version`.
+- **GitHub Codespaces (рекомендуемый для учебного стенда):** локальная установка Docker не требуется; проверьте доступность Docker в терминале Codespaces по шагам выше.
 - **Windows:** Docker Desktop с поддержкой Linux containers и настроенным WSL 2/другим поддерживаемым backend. Пошаговая инструкция: [настройка Docker Desktop Windows](https://docs.docker.com/desktop/setup/install/windows-install/).
 - **macOS:** Docker Desktop подходящей архитектуры (Apple Silicon или Intel). [Официальная инструкция](https://docs.docker.com/desktop/setup/install/mac-install/).
 - **Linux:** обычно Docker Engine из официального репозитория дистрибутива; Docker Desktop — отдельный вариант. [Установка Engine](https://docs.docker.com/engine/install/) и [Docker Desktop на Linux](https://docs.docker.com/desktop/setup/install/linux/).

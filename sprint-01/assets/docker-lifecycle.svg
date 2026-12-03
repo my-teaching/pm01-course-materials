@@ -18,9 +18,9 @@
 <text x="436" y="197" font-size="18">pm01-greeting:1.0</text>
 <text x="436" y="232" font-size="17">Слои, файлы,</text>
 <text x="436" y="254" font-size="17">команда запуска</text>
-<path d="M636 195 H719" stroke="#255bd4" stroke-width="5" fill="none"/>
-<path d="M708 184 L730 195 L708 206" fill="#255bd4"/>
-<text x="646" y="180" font-size="18" fill="#2355ad">docker run</text>
+<path d="M628 195 H729 M729 145 V273 M729 145 H738 M729 273 H738" stroke="#255bd4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M735 137 L747 145 L735 153 Z M735 265 L747 273 L735 281 Z" fill="#255bd4"/>
+<text x="638" y="180" font-size="18" fill="#2355ad">docker run</text>
 <rect x="747" y="91" width="190" height="109" rx="18" fill="#ffecd0" stroke="#d08a31" stroke-width="2"/>
 <text x="765" y="125" font-size="21" font-weight="bold">Контейнер A</text>
 <text x="766" y="152" font-size="17">Процесс + слой</text>
@@ -29,7 +29,6 @@
 <text x="765" y="255" font-size="21" font-weight="bold">Контейнер B</text>
 <text x="766" y="282" font-size="17">Тот же образ</text>
 <text x="766" y="306" font-size="16">состояние: Exited</text>
-<path d="M729 195 V273 H747" stroke="#255bd4" stroke-width="3" fill="none"/>
 <rect x="976" y="104" width="167" height="204" rx="18" fill="#e9e9fc" stroke="#8279c8" stroke-width="2"/>
 <text x="999" y="137" font-size="21" font-weight="bold">Docker Hub</text>
 <text x="993" y="169" font-size="16">Реестр образов</text>
@@ -38,7 +37,7 @@
 <text x="993" y="264" font-size="17">docker push:</text>
 <text x="993" y="290" font-size="15">публиковать</text>
 </g>
-<path d="M976 329 H526 V280" stroke="#8279c8" stroke-width="3" stroke-dasharray="8 7" fill="none"/>
+<path d="M1060 308 V350 H526 V285" stroke="#8279c8" stroke-width="3" stroke-dasharray="8 7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
 <path d="M516 290 L526 273 L536 290" fill="#8279c8"/>
 <text x="53" y="373" font-family="Arial,sans-serif" font-size="17" fill="#2a4357">Образ не равен контейнеру; docker pull не запускает сервис. Один образ можно запустить несколько раз.</text>
 <text x="53" y="402" font-family="Arial,sans-serif" font-size="16" fill="#506174">Docker Compose управляет сразу несколькими сервисами и изучается в следующей главе.</text>
