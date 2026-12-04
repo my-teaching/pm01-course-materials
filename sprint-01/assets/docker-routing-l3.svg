@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="575" viewBox="0 0 1200 575" role="img" aria-labelledby="title desc">
+<title id="title">Выход контейнера в другую сеть (L3)</title><desc id="desc">Контейнер отправляет пакет через bridge и шлюз, ядро маршрутизирует и при необходимости выполняет NAT и фильтрацию.</desc>
+<defs>
+<marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#245ca0"/></marker><marker id="blue-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#245ca0"/></marker>
+<marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#168578"/></marker><marker id="green-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#168578"/></marker>
+<marker id="purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#7156a3"/></marker><marker id="purple-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#7156a3"/></marker>
+<marker id="amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#a96015"/></marker><marker id="amber-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#a96015"/></marker>
+<marker id="gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#56728f"/></marker><marker id="gray-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#56728f"/></marker>
+</defs>
+<rect width="1200" height="575" rx="22" fill="#f6f9fd"/>
+<g font-family="Arial, DejaVu Sans, sans-serif">
+<text x="600" y="47" text-anchor="middle" font-size="30" font-weight="700" fill="#152b44">Выход контейнера в другую сеть (L3)</text>
+<rect x="30" y="75" width="1140" height="360" rx="14" fill="#ffffff" stroke="#56728f" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="600" y="104" text-anchor="middle" font-size="20" font-weight="700" fill="#152b44">Linux-хост Docker Engine</text>
+<rect x="65" y="155" width="250" height="95" rx="14" fill="#e2f5ee" stroke="#168578" stroke-width="2"/>
+<text x="190.0" y="197.5" text-anchor="middle" font-size="22" font-weight="700" fill="#152b44">Контейнер</text>
+<text x="190.0" y="224.5" text-anchor="middle" font-size="17" font-weight="400" fill="#152b44">172.18.0.2</text>
+<rect x="370" y="155" width="250" height="95" rx="14" fill="#eaf1ff" stroke="#245ca0" stroke-width="2"/>
+<text x="495.0" y="197.5" text-anchor="middle" font-size="22" font-weight="700" fill="#152b44">Linux Bridge</text>
+<text x="495.0" y="224.5" text-anchor="middle" font-size="17" font-weight="400" fill="#152b44">шлюз 172.18.0.1</text>
+<rect x="675" y="135" width="450" height="135" rx="14" fill="#fff1dd" stroke="#a96015" stroke-width="2"/>
+<text x="900.0" y="197.5" text-anchor="middle" font-size="22" font-weight="700" fill="#152b44">Сетевой стек ядра Linux</text>
+<text x="900.0" y="224.5" text-anchor="middle" font-size="17" font-weight="400" fill="#152b44">маршрутизация · Netfilter · NAT</text>
+<path d="M315 202 H370" fill="none" stroke="#168578" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+<path d="M620 202 H675" fill="none" stroke="#168578" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+<rect x="720" y="330" width="360" height="70" rx="14" fill="#edf1f5" stroke="#56728f" stroke-width="2"/>
+<text x="900.0" y="360.0" text-anchor="middle" font-size="22" font-weight="700" fill="#152b44">Интерфейс хоста</text>
+<text x="900.0" y="387.0" text-anchor="middle" font-size="17" font-weight="400" fill="#152b44">например eth0</text>
+<path d="M900 270 V330" fill="none" stroke="#a96015" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#amber)"/>
+<rect x="720" y="460" width="360" height="60" rx="14" fill="#edf1f5" stroke="#56728f" stroke-width="2"/>
+<text x="900.0" y="497.0" text-anchor="middle" font-size="22" font-weight="700" fill="#152b44">Внешняя сеть</text>
+<path d="M900 400 V460" fill="none" stroke="#56728f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#gray)"/>
+<text x="65" y="330" text-anchor="start" font-size="18" font-weight="400" fill="#152b44">Шлюз — IP-адрес интерфейса моста.</text>
+<text x="65" y="359" text-anchor="start" font-size="18" font-weight="400" fill="#152b44">NAT применяется по правилам,</text>
+<text x="65" y="384" text-anchor="start" font-size="18" font-weight="400" fill="#152b44">а не при каждом обмене.</text>
+<text x="600" y="552" text-anchor="middle" font-size="18" font-weight="400" fill="#245ca0">Доступ между разными Docker-сетями зависит от маршрутов и правил фильтрации.</text>
+</g></svg>

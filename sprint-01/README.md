@@ -27,6 +27,7 @@
 7. [Nginx: раздача файлов, proxy_pass и логи](07-nginx.md)
 8. [Docker с нуля: Docker Hub, образы, контейнеры, команды, Dockerfile](08-docker-basics.md)
 9. [Docker Compose: сервисы, сети, тома и диагностика](09-docker-compose.md)
+   - [09а. Сетевая архитектура Docker: Bridge, маршрутизация, NAT и проксирование](09a-docker-networking.md) — дополнительное изучение.
 10. [Node.js и REST API](10-nodejs-rest-api.md)
 11. [PostgreSQL и SQL](11-postgresql-sql.md)
 12. [Выбираем API-клиент: curl, Bruno, Postman, Insomnia](12-api-clients.md)
