@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="570" viewBox="0 0 1200 570" role="img" aria-labelledby="title desc">
+<title id="title">Физическая и виртуальная локальные сети</title><desc id="desc">Слева три ПК и коммутатор; справа три контейнера с veth и Linux Bridge. Маршрутизация выполняется сетевым стеком.</desc>
+<defs>
+<marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#245ca0"/></marker><marker id="blue-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#245ca0"/></marker>
+<marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#168578"/></marker><marker id="green-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#168578"/></marker>
+<marker id="purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#7156a3"/></marker><marker id="purple-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#7156a3"/></marker>
+<marker id="amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#a96015"/></marker><marker id="amber-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#a96015"/></marker>
+<marker id="gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#56728f"/></marker><marker id="gray-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#56728f"/></marker>
+</defs>
+<rect width="1200" height="570" rx="22" fill="#f6f9fd"/>
+<g font-family="Arial, DejaVu Sans, sans-serif">
+<text x="600" y="47" text-anchor="middle" font-size="30" font-weight="700" fill="#152b44">Физическая и виртуальная локальные сети</text>
+<rect x="30" y="72" width="550" height="450" rx="14" fill="#ffffff" stroke="#56728f" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="305" y="108" text-anchor="middle" font-size="23" font-weight="700" fill="#152b44">Физическая сеть</text>
+<rect x="620" y="72" width="550" height="450" rx="14" fill="#ffffff" stroke="#56728f" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="895" y="108" text-anchor="middle" font-size="23" font-weight="700" fill="#152b44">Docker на Linux</text>
+<rect x="49" y="130" width="158" height="78" rx="14" fill="#edf1f5" stroke="#56728f" stroke-width="2"/>
+<text x="128.0" y="164.0" text-anchor="middle" font-size="22" font-weight="700" fill="#152b44">ПК 1</text>
+<text x="128.0" y="191.0" text-anchor="middle" font-size="17" font-weight="400" fill="#152b44">192.168.1.10</text>
+<path d="M128 208 V300" fill="none" stroke="#56728f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="639" y="130" width="158" height="78" rx="14" fill="#e2f5ee" stroke="#168578" stroke-width="2"/>
+<text x="718.0" y="164.0" text-anchor="middle" font-size="22" font-weight="700" fill="#152b44">Nginx</text>
+<text x="718.0" y="191.0" text-anchor="middle" font-size="17" font-weight="400" fill="#152b44">172.18.0.2</text>
+<path d="M718 208 V300" fill="none" stroke="#245ca0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="676" y="222" width="84" height="38" rx="14" fill="#edf1f5" stroke="#56728f" stroke-width="2"/>
+<text x="718.0" y="248.0" text-anchor="middle" font-size="22" font-weight="700" fill="#152b44">eth0</text>
+<rect x="676" y="266" width="84" height="30" rx="14" fill="#eaf1ff" stroke="#245ca0" stroke-width="2"/>
+<text x="718.0" y="288.0" text-anchor="middle" font-size="22" font-weight="700" fill="#152b44">veth</text>
+<rect x="226" y="130" width="158" height="78" rx="14" fill="#edf1f5" stroke="#56728f" stroke-width="2"/>
+<text x="305.0" y="164.0" text-anchor="middle" font-size="22" font-weight="700" fill="#152b44">ПК 2</text>
+<text x="305.0" y="191.0" text-anchor="middle" font-size="17" font-weight="400" fill="#152b44">192.168.1.11</text>
+<path d="M305 208 V300" fill="none" stroke="#56728f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="816" y="130" width="158" height="78" rx="14" fill="#e2f5ee" stroke="#168578" stroke-width="2"/>
+<text x="895.0" y="164.0" text-anchor="middle" font-size="22" font-weight="700" fill="#152b44">Node.js</text>
+<text x="895.0" y="191.0" text-anchor="middle" font-size="17" font-weight="400" fill="#152b44">172.18.0.3</text>
+<path d="M895 208 V300" fill="none" stroke="#245ca0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="853" y="222" width="84" height="38" rx="14" fill="#edf1f5" stroke="#56728f" stroke-width="2"/>
+<text x="895.0" y="248.0" text-anchor="middle" font-size="22" font-weight="700" fill="#152b44">eth0</text>
+<rect x="853" y="266" width="84" height="30" rx="14" fill="#eaf1ff" stroke="#245ca0" stroke-width="2"/>
+<text x="895.0" y="288.0" text-anchor="middle" font-size="22" font-weight="700" fill="#152b44">veth</text>
+<rect x="403" y="130" width="158" height="78" rx="14" fill="#edf1f5" stroke="#56728f" stroke-width="2"/>
+<text x="482.0" y="164.0" text-anchor="middle" font-size="22" font-weight="700" fill="#152b44">ПК 3</text>
+<text x="482.0" y="191.0" text-anchor="middle" font-size="17" font-weight="400" fill="#152b44">192.168.1.12</text>
+<path d="M482 208 V300" fill="none" stroke="#56728f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="993" y="130" width="158" height="78" rx="14" fill="#e2f5ee" stroke="#168578" stroke-width="2"/>
+<text x="1072.0" y="164.0" text-anchor="middle" font-size="22" font-weight="700" fill="#152b44">PostgreSQL</text>
+<text x="1072.0" y="191.0" text-anchor="middle" font-size="17" font-weight="400" fill="#152b44">172.18.0.4</text>
+<path d="M1072 208 V300" fill="none" stroke="#245ca0" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1030" y="222" width="84" height="38" rx="14" fill="#edf1f5" stroke="#56728f" stroke-width="2"/>
+<text x="1072.0" y="248.0" text-anchor="middle" font-size="22" font-weight="700" fill="#152b44">eth0</text>
+<rect x="1030" y="266" width="84" height="30" rx="14" fill="#eaf1ff" stroke="#245ca0" stroke-width="2"/>
+<text x="1072.0" y="288.0" text-anchor="middle" font-size="22" font-weight="700" fill="#152b44">veth</text>
+<rect x="65" y="300" width="480" height="65" rx="14" fill="#eaf1ff" stroke="#245ca0" stroke-width="2"/>
+<text x="305.0" y="339.5" text-anchor="middle" font-size="22" font-weight="700" fill="#152b44">Физический коммутатор</text>
+<rect x="655" y="300" width="480" height="65" rx="14" fill="#eaf1ff" stroke="#245ca0" stroke-width="2"/>
+<text x="895.0" y="339.5" text-anchor="middle" font-size="22" font-weight="700" fill="#152b44">Linux Bridge (L2)</text>
+<path d="M305 365 V403" fill="none" stroke="#56728f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M895 365 V403" fill="none" stroke="#56728f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="100" y="403" width="410" height="80" rx="14" fill="#fff1dd" stroke="#a96015" stroke-width="2"/>
+<text x="305.0" y="438.0" text-anchor="middle" font-size="22" font-weight="700" fill="#152b44">Маршрутизатор</text>
+<text x="305.0" y="465.0" text-anchor="middle" font-size="17" font-weight="400" fill="#152b44">Шлюз в другие сети</text>
+<rect x="690" y="403" width="410" height="80" rx="14" fill="#fff1dd" stroke="#a96015" stroke-width="2"/>
+<text x="895.0" y="438.0" text-anchor="middle" font-size="22" font-weight="700" fill="#152b44">Сетевой стек ядра Linux</text>
+<text x="895.0" y="465.0" text-anchor="middle" font-size="17" font-weight="400" fill="#152b44">IP-маршрутизация, NAT, фильтрация</text>
+<text x="600" y="547" text-anchor="middle" font-size="18" font-weight="400" fill="#245ca0">IP-адреса условные. Bridge и маршрутизация — разные функции.</text>
+</g></svg>

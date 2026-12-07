@@ -1,0 +1,9 @@
+# Независимое демо. Не запускайте вместо Compose основного стенда.
+name: pm01-compose-demo
+services:
+  web:
+    image: nginx:stable-alpine
+    ports:
+      - "127.0.0.1:8090:80"
+    volumes:
+      - ./site:/usr/share/nginx/html:ro
