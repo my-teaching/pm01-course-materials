@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420">
+<rect width="1000" height="420" rx="18" fill="#f5f8f6"/>
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 L10 4 L0 8 Z" fill="#4c7160"/></marker></defs>
+<text x="500" y="40" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#163e32">Роли PostgreSQL: кто может изменить данные?</text>
+<path d="M295 135 L380 170" stroke="#4c7160" stroke-width="3" marker-end="url(#a)" fill="none"/>
+<path d="M295 310 L380 230" stroke="#4c7160" stroke-width="3" marker-end="url(#a)" fill="none"/>
+<path d="M620 200 L730 200" stroke="#4c7160" stroke-width="3" marker-end="url(#a)" fill="none"/>
+<rect x="30" y="80" width="265" height="105" rx="12" fill="white" stroke="#3379a3" stroke-width="2"/><text x="162.5" y="112" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#163e32">s2_reader</text>
+<text x="162.5" y="138" text-anchor="middle" font-family="Arial" font-size="15" fill="#385647">USAGE + SELECT</text>
+<rect x="30" y="260" width="265" height="105" rx="12" fill="white" stroke="#277a53" stroke-width="2"/><text x="162.5" y="292" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#163e32">s2_editor</text>
+<text x="162.5" y="318" text-anchor="middle" font-family="Arial" font-size="15" fill="#385647">SELECT / INSERT / UPDATE</text>
+<rect x="380" y="145" width="240" height="110" rx="12" fill="white" stroke="#806fb6" stroke-width="2"/><text x="500.0" y="177" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#163e32">Схема</text>
+<text x="500.0" y="203" text-anchor="middle" font-family="Arial" font-size="15" fill="#385647">USAGE</text>
+<text x="500.0" y="223" text-anchor="middle" font-family="Arial" font-size="15" fill="#385647">права на таблицу отдельно</text>
+<rect x="730" y="145" width="240" height="110" rx="12" fill="white" stroke="#277a53" stroke-width="2"/><text x="850.0" y="177" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#163e32">Таблица</text>
+<text x="850.0" y="203" text-anchor="middle" font-family="Arial" font-size="15" fill="#385647">Учебные записи</text>
+<text x="850.0" y="223" text-anchor="middle" font-family="Arial" font-size="15" fill="#385647">DELETE запрещён</text>
+<text x="500" y="399" font-family="Arial" font-size="16" text-anchor="middle" fill="#385647">SET ROLE меняет текущую роль для проверки; RESET ROLE возвращает исходную.</text></svg>

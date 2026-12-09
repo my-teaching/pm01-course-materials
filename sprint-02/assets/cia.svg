@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420">
+<rect width="1000" height="420" rx="18" fill="#f5f8f6"/>
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 L10 4 L0 8 Z" fill="#4c7160"/></marker></defs>
+<text x="500" y="40" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#163e32">Три свойства безопасности</text>
+<path d="M170 190 L405 260" stroke="#4c7160" stroke-width="3" marker-end="url(#a)" fill="none"/>
+<path d="M500 190 L500 260" stroke="#4c7160" stroke-width="3" marker-end="url(#a)" fill="none"/>
+<path d="M830 190 L595 260" stroke="#4c7160" stroke-width="3" marker-end="url(#a)" fill="none"/>
+<rect x="30" y="90" width="280" height="100" rx="12" fill="white" stroke="#277a53" stroke-width="2"/><text x="170.0" y="122" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#163e32">Конфиденциальность</text>
+<text x="170.0" y="148" text-anchor="middle" font-family="Arial" font-size="15" fill="#385647">Только разрешённое чтение</text>
+<rect x="360" y="90" width="280" height="100" rx="12" fill="white" stroke="#3379a3" stroke-width="2"/><text x="500.0" y="122" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#163e32">Целостность</text>
+<text x="500.0" y="148" text-anchor="middle" font-family="Arial" font-size="15" fill="#385647">Только допустимые изменения</text>
+<rect x="690" y="90" width="280" height="100" rx="12" fill="white" stroke="#806fb6" stroke-width="2"/><text x="830.0" y="122" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#163e32">Доступность</text>
+<text x="830.0" y="148" text-anchor="middle" font-family="Arial" font-size="15" fill="#385647">Сервис работает вовремя</text>
+<rect x="365" y="260" width="270" height="95" rx="12" fill="white" stroke="#277a53" stroke-width="2"/><text x="500.0" y="292" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#163e32">Информация и сервис</text>
+<text x="500.0" y="318" text-anchor="middle" font-family="Arial" font-size="15" fill="#385647">Защищаем все три свойства</text>
+<text x="500" y="399" font-family="Arial" font-size="16" text-anchor="middle" fill="#385647">Защита — не просто запрет доступа: разрешённые операции должны работать.</text></svg>
