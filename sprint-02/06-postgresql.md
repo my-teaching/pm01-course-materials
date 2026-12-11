@@ -1,54 +1,156 @@
 # 06. PostgreSQL: роли и привилегии
 
-СУБД проверяет полномочия при обращении к объекту. Роль с LOGIN может подключаться, NOLOGIN удобно использовать как набор прав. Роль-владелец управляет объектом; суперпользователь обходит обычные ограничения, поэтому тестировать под ним недостаточно. В учебном Compose labuser — bootstrap-администратор, не production-роль.
+**Цель:** научиться управлять полномочиями, а не только писать запросы. После изучения вы сможете отличить роль от пользователя, выбрать уровень доступа, выдать и отозвать право, проверить результат от имени ограниченного субъекта и объяснить отказ.
+
+## 1. Аутентификация и авторизация
+
+В Linux мы уже различали пользователя, группу и права файла. PostgreSQL решает похожую задачу для данных, но использует собственные роли и привилегии: права Linux на файл базы не заменяют GRANT в СУБД. Аутентификация отвечает «кто подключился?», авторизация — «что ему разрешено?». Роли существуют на уровне кластера PostgreSQL и могут иметь разные права на объекты разных баз.
 
 ![Ролевая модель](assets/pg-roles.svg)
 
-Уровни: база (CONNECT), схема (USAGE для обращения к объектам, CREATE для создания), таблица (SELECT, INSERT, UPDATE, DELETE), последовательность (USAGE при nextval). Выдача SELECT таблице не заменяет USAGE схемы. PUBLIC — все роли, не отдельный пользователь. `GRANT role TO role` выдаёт членство; `GRANT SELECT ON ...` выдаёт право на объект. `REVOKE` снимает конкретный grant; доступ может сохраниться через другую роль или PUBLIC. `SET ROLE` переключает текущую роль для проверки, `RESET ROLE` возвращает исходную. Это не проверка пароля. RLS — отдельная политика на строки.
+| Понятие | Смысл |
+|---|---|
+| LOGIN / NOLOGIN | Может ли роль быть исходной учётной записью для подключения. LOGIN сам по себе не даёт доступа к таблицам. |
+| Членство в роли | Объединение полномочий. В PostgreSQL 16 учитываются параметры членства INHERIT, SET, ADMIN. |
+| Владелец объекта | Может управлять своим объектом и его разрешениями; не используем владельца как ограниченного пользователя. |
+| SUPERUSER | Обходит обычные проверки прав. В стенде `labuser` — учебный bootstrap-администратор, не модель production. |
+| CREATEROLE / CREATEDB | Возможность администрировать роли / создавать базы; прикладным читателям и редакторам не нужны. |
+| PUBLIC | Все роли, включая будущие; не отдельная учётная запись. |
 
-## Демонстрация на новой схеме s2_demo
+В рабочей системе роли пользователей часто получают членство в групповых ролях. `GRANT group_role TO login_role` — членство, а не право на таблицу. Прямой вход под LOGIN зависит также от `pg_hba.conf`, способа аутентификации и права CONNECT. В этой практике не открываем порт PostgreSQL и не меняем правила подключения.
 
-Используйте только личную учебную базу. В psql под labuser выполните один раз (если схема/роли существуют — не перезаписывайте без проверки). В S2-02 требуются свои объекты и имена ролей из стенда, здесь независимый пример.
+## 2. На каком уровне выдаётся право
 
-```sql
-CREATE SCHEMA s2_demo;
-CREATE TABLE s2_demo.records (id integer PRIMARY KEY, title text);
-INSERT INTO s2_demo.records VALUES (1,'demo');
-CREATE ROLE demo_reader NOLOGIN;
-CREATE ROLE demo_editor NOLOGIN;
-GRANT USAGE ON SCHEMA s2_demo TO demo_reader, demo_editor;
-GRANT SELECT ON s2_demo.records TO demo_reader;
-GRANT SELECT, INSERT, UPDATE ON s2_demo.records TO demo_editor;
+| Объект | Привилегия | Что разрешает |
+|---|---|---|
+| База | CONNECT | Подключиться при соблюдении остальных условий |
+| Схема | USAGE | Обращаться к именам объектов внутри схемы |
+| Схема | CREATE | Создавать объекты внутри неё |
+| Таблица | SELECT | Читать строки |
+| Таблица | INSERT | Добавлять строки |
+| Таблица | UPDATE | Изменять строки (для условий и чтения значений часто нужен SELECT) |
+| Таблица | DELETE | Удалять строки (для условий часто нужен SELECT) |
+| Последовательность | USAGE | Например, вызывать nextval |
+
+Схема — пространство имён, не отдельная база. Полное имя `schema.table` однозначно указывает объект. `USAGE` схемы и право на таблицу нужны совместно. В учебной S2-02 `id` — обычный integer, последовательности нет. RLS — отдельная политика для отдельных строк; сейчас её не настраиваем. Поле `unit_code` само по себе не является механизмом ограничения доступа.
+
+## 3. Команды и диагностика
+
+| Команда | Когда нужна |
+|---|---|
+| CREATE ROLE | Создать роль |
+| ALTER ROLE | Изменить атрибуты роли |
+| GRANT | Выдать привилегию или членство |
+| REVOKE | Отозвать конкретную выдачу |
+| SET ROLE / RESET ROLE | Проверить действия ограниченной роли и вернуть исходную |
+| BEGIN / ROLLBACK | Временно изменить данные и откатить изменения |
+
+Сравните шаблоны `GRANT SELECT ON TABLE schema_name.table_name TO role_name;` и `GRANT role_name TO another_role;`. В первом случае объект — таблица, во втором — членство. `REVOKE` не создаёт универсального запрета: проверьте все источники эффективных прав. Не используйте `GRANT ALL` для обхода отказов.
+
+`psql` — клиент командной строки; SQL отправляет серверу и обычно завершается `;`. Команды клиента начинаются с обратной косой черты, например `\du` (роли), `\dn` (схемы), `\dt` (таблицы), `\d schema.table` (структура), `\dp schema.table` (выданные права), `\conninfo` (подключение), `\q` (выход). Для них `;` не нужен. Если видите приглашение продолжения после незаконченного SQL, Ctrl+C сбрасывает текущий ввод; после ошибки внутри транзакции требуется откат.
+
+Выполните из корня работающего учебного стенда:
+
+```bash
+docker compose exec db psql -U labuser -d labdb
 ```
 
-Проверьте `\du`, `\dn+`, `\dp s2_demo.records`. Не используйте `GRANT ALL` для обхода отказов.
+Не копируйте приглашение `labdb=#` в команду. В psql выполните `SELECT current_database(), session_user, current_user;`.
+
+## Независимый пример: выдача и отзыв прав
+
+Это тренировка, не решение S2-02. Используем отдельные имена `pm01_demo`, `pm01_demo_reader`, `pm01_demo_editor`. Запускайте только в личной учебной БД под `labuser`, по одному блоку в интерактивном `psql`. Если такие роли или схема уже существуют, остановитесь и согласуйте другое имя; ничего не удаляйте. Проверка перед началом:
 
 ```sql
-SET ROLE demo_reader;
-SELECT * FROM s2_demo.records;
-INSERT INTO s2_demo.records VALUES (2,'denied');
-RESET ROLE;
+SELECT nspname FROM pg_namespace WHERE nspname = 'pm01_demo';
+SELECT rolname FROM pg_roles WHERE rolname IN ('pm01_demo_reader','pm01_demo_editor');
 ```
 
-В режиме autocommit INSERT получает permission denied, SELECT работает. Для редактора:
+Ожидается 0 строк в обоих запросах. Вся демонстрация находится в одной транзакции, которая в конце откатывается. Если потеряете контекст или получите непредвиденную ошибку, выполните `ROLLBACK;` и начните заново после проверки. Не выполняйте `COMMIT` в этом примере.
+
+### 1. Создание объектов и ролей
 
 ```sql
 BEGIN;
-SET LOCAL ROLE demo_editor;
-INSERT INTO s2_demo.records VALUES (2,'allowed');
-UPDATE s2_demo.records SET title='changed' WHERE id=2;
-ROLLBACK;
+CREATE SCHEMA pm01_demo;
+CREATE TABLE pm01_demo.notes (id integer PRIMARY KEY, title text NOT NULL);
+INSERT INTO pm01_demo.notes VALUES (1, 'Учебная запись');
+CREATE ROLE pm01_demo_reader NOLOGIN;
+CREATE ROLE pm01_demo_editor NOLOGIN;
+ALTER ROLE pm01_demo_editor NOSUPERUSER NOCREATEDB NOCREATEROLE NOLOGIN;
+SELECT rolname, rolcanlogin, rolsuper, rolcreatedb, rolcreaterole
+FROM pg_roles WHERE rolname IN ('pm01_demo_reader','pm01_demo_editor');
 ```
 
-Отдельно проверьте DELETE в транзакции, после ошибки — `ROLLBACK`. С `SET LOCAL ROLE` роль сбрасывается при завершении транзакции. Не меняйте реальные записи. Матрица можно проверить так:
+`CREATE ROLE` создаёт субъект, `ALTER ROLE` меняет его свойства. В примере `ALTER ROLE` явно закрепляет безопасные атрибуты редактора; это не выдача прав таблицы. `NOLOGIN` не позволяет начать сеанс непосредственно этой ролью. Пароли здесь не нужны.
+
+### 2. Схема и таблица — разные уровни
 
 ```sql
-SELECT role_name, action,
-       has_table_privilege(role_name, 's2_demo.records', action) AS allowed
-FROM (VALUES ('demo_reader'),('demo_editor')) r(role_name)
-CROSS JOIN (VALUES ('SELECT'),('INSERT'),('UPDATE'),('DELETE')) a(action);
+GRANT USAGE ON SCHEMA pm01_demo TO pm01_demo_reader, pm01_demo_editor;
+GRANT SELECT ON pm01_demo.notes TO pm01_demo_reader;
+GRANT SELECT, INSERT ON pm01_demo.notes TO pm01_demo_editor;
 ```
 
-Читатель: true только SELECT. Редактор: true SELECT, INSERT, UPDATE. Для примера временного отзыва: `REVOKE UPDATE ON s2_demo.records FROM demo_editor;` и повторная проверка; затем восстановите правило `GRANT UPDATE ...`. Для воспроизводимости сохраняйте SQL. Файлы в `/docker-entrypoint-initdb.d` исполняются при первичной инициализации пустого тома, а не при каждом запуске. Для S2 применяется отдельная SQL-подготовка к уже существующей БД, удалять том не нужно.
+Читатель может читать; редактор пока может читать и добавлять. Право UPDATE намеренно ещё не выдано. `USAGE` позволяет обратиться к объекту схемы, но не даёт права читать таблицу сам по себе.
 
-[PostgreSQL 16: роли](https://www.postgresql.org/docs/16/user-manag.html), [GRANT](https://www.postgresql.org/docs/16/sql-grant.html), [Docker Hub](https://hub.docker.com/_/postgres), [официальная загрузка](https://www.postgresql.org/download/). Устанавливать локальную БД для основного стенда не нужно. [Тренажёр SQL-доступа](trainers/postgresql.html)
+### 3. Проверка от другого субъекта
+
+```sql
+SET ROLE pm01_demo_reader;
+SELECT session_user, current_user;
+SELECT * FROM pm01_demo.notes;
+SAVEPOINT before_denied_insert;
+INSERT INTO pm01_demo.notes VALUES (2, 'Проверка отказа');
+```
+
+Ожидается `permission denied for table notes`. Это нормальный ожидаемый результат. Транзакция после ошибки не принимает следующие SQL-команды до отката. Введите:
+
+```sql
+ROLLBACK TO SAVEPOINT before_denied_insert;
+RESET ROLE;
+SET ROLE pm01_demo_editor;
+INSERT INTO pm01_demo.notes VALUES (2, 'Учебная запись редактора');
+SELECT * FROM pm01_demo.notes;
+RESET ROLE;
+```
+
+Теперь INSERT прошёл. В `session_user` остаётся исходная роль подключения, `current_user` меняется. Не проверяйте запрет только под администратором: он может обойти обычные права.
+
+### 4. Изменяем политику и проверяем результат
+
+```sql
+GRANT UPDATE ON pm01_demo.notes TO pm01_demo_editor;
+SELECT has_table_privilege('pm01_demo_editor','pm01_demo.notes','UPDATE');
+REVOKE UPDATE ON pm01_demo.notes FROM pm01_demo_editor;
+SELECT has_table_privilege('pm01_demo_editor','pm01_demo.notes','UPDATE');
+```
+
+Ожидается `t`, затем `f`. Отзыв конкретного разрешения не обязательно устраняет доступ, полученный через другие роли или `PUBLIC`. В этом изолированном примере других источников права нет.
+
+В конце демонстрации:
+
+```sql
+ROLLBACK;
+SELECT nspname FROM pg_namespace WHERE nspname = 'pm01_demo';
+SELECT rolname FROM pg_roles WHERE rolname IN ('pm01_demo_reader','pm01_demo_editor');
+```
+
+Ожидается 0 строк: и демонстрационные объекты, и роли, и данные откатились. В индивидуальной S2-02 итоговые права, напротив, должны остаться в БД; откатываются только тестовые изменения данных.
+
+## 4. Проверка эффективных прав и воспроизводимость
+
+`\dp` показывает ACL объекта, `has_table_privilege` и `has_schema_privilege` отвечают о конкретной эффективной привилегии. Проверять надо оба уровня и реальные операции под ограниченной ролью. Для S2-02 используйте свою схему, не демонстрационную. Матрица из четырёх операций — компактный способ сравнить ожидания с фактом. При неожиданном доступе проверяйте членство, владельца, PUBLIC, привилегии и текущую роль. При ошибке INSERT сначала убедитесь, что отказ вызван правами, а не повторным первичным ключом или NOT NULL/CHECK.
+
+Файл `roles.sql` должен описывать итоговую политику и воспроизводить её в новой среде. Не включайте ожидаемые ошибки проверки в установочный файл. Для повторного запуска учитывайте существующие роли: `CREATE ROLE` не поддерживает `IF NOT EXISTS`; сначала проверяйте `pg_roles` или используйте условный блок `DO` (пример в руководстве стенда). Не удаляйте чужие роли. Права и данные не переносятся одним Git-коммитом. Скрипты в `/docker-entrypoint-initdb.d` работают при первичной инициализации пустого тома; для S2 применяем отдельную подготовку к существующей БД, том не удаляем.
+
+## 5. Самопроверка перед задачей
+
+- Почему `GRANT SELECT` не заменяет `USAGE` схемы?
+- Чем LOGIN отличается от членства, а SET ROLE — от входа по паролю?
+- Почему ошибка от имени администратора и отказ ограниченной роли — разные доказательства?
+- Что проверять, если после REVOKE право всё ещё есть?
+
+Далее откройте `docs/sprint-02/guides/POSTGRESQL.md` в преподавательском стенде: там структура таблицы вашей компании, последовательность действий и правила сохранения результатов. Это практическое руководство, не дополнительное задание.
+
+[Роли PostgreSQL 16](https://www.postgresql.org/docs/16/user-manag.html) · [Членство](https://www.postgresql.org/docs/16/role-membership.html) · [Привилегии](https://www.postgresql.org/docs/16/ddl-priv.html) · [ALTER ROLE](https://www.postgresql.org/docs/16/sql-alterrole.html) · [psql](https://www.postgresql.org/docs/16/app-psql.html) · [Тренажёр SQL-доступа](trainers/postgresql.html).
