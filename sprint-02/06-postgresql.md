@@ -154,3 +154,7 @@ SELECT rolname FROM pg_roles WHERE rolname IN ('pm01_demo_reader','pm01_demo_edi
 Далее откройте `docs/sprint-02/guides/POSTGRESQL.md` в преподавательском стенде: там структура таблицы вашей компании, последовательность действий и правила сохранения результатов. Это практическое руководство, не дополнительное задание.
 
 [Роли PostgreSQL 16](https://www.postgresql.org/docs/16/user-manag.html) · [Членство](https://www.postgresql.org/docs/16/role-membership.html) · [Привилегии](https://www.postgresql.org/docs/16/ddl-priv.html) · [ALTER ROLE](https://www.postgresql.org/docs/16/sql-alterrole.html) · [psql](https://www.postgresql.org/docs/16/app-psql.html) · [Тренажёр SQL-доступа](trainers/postgresql.html).
+
+## Практика: роли и эффективные права
+
+[Тренажёр ролей](trainers/postgresql.html) моделирует выдачу и отзыв прямых прав на независимую таблицу, атрибуты роли и проверку SELECT/INSERT/UPDATE/DELETE. Выполните учебные ситуации, затем перейдите к реальной демонстрации в этой главе. `USAGE` схемы и права таблицы — разные уровни. Роль без LOGIN может быть текущей ролью после разрешённого SET ROLE. Не воспринимайте модель как сервер PostgreSQL: наследование, PUBLIC, владельцы, ограничения данных и зависимости проверяются в настоящей СУБД.
