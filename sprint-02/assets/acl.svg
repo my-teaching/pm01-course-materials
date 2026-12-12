@@ -5,9 +5,9 @@
 <path d="M280 145 L375 145" stroke="#4c7160" stroke-width="3" marker-end="url(#a)" fill="none"/>
 <path d="M625 145 L720 145" stroke="#4c7160" stroke-width="3" marker-end="url(#a)" fill="none"/>
 <path d="M845 200 L600 275" stroke="#4c7160" stroke-width="3" marker-end="url(#a)" fill="none"/>
-<rect x="30" y="90" width="250" height="110" rx="12" fill="white" stroke="#3379a3" stroke-width="2"/><text x="155.0" y="122" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#163e32">s2guest</text>
+<rect x="30" y="90" width="250" height="110" rx="12" fill="white" stroke="#3379a3" stroke-width="2"/><text x="155.0" y="122" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#163e32">demo_guest</text>
 <text x="155.0" y="148" text-anchor="middle" font-family="Arial" font-size="15" fill="#385647">Запрошено чтение</text>
-<rect x="375" y="90" width="250" height="110" rx="12" fill="white" stroke="#277a53" stroke-width="2"/><text x="500.0" y="122" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#163e32">user:s2guest:r--</text>
+<rect x="375" y="90" width="250" height="110" rx="12" fill="white" stroke="#277a53" stroke-width="2"/><text x="500.0" y="122" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#163e32">user:demo_guest:r--</text>
 <text x="500.0" y="148" text-anchor="middle" font-family="Arial" font-size="15" fill="#385647">Именованная запись</text>
 <rect x="720" y="90" width="250" height="110" rx="12" fill="white" stroke="#806fb6" stroke-width="2"/><text x="845.0" y="122" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#163e32">mask::r--</text>
 <text x="845.0" y="148" text-anchor="middle" font-family="Arial" font-size="15" fill="#385647">Предел effective</text>
