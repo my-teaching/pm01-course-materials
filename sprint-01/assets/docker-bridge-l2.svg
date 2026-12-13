@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="410" viewBox="0 0 1200 410" role="img" aria-labelledby="title desc">
+<title id="title">Обмен внутри одной bridge-сети (L2)</title><desc id="desc">Два контейнера в одной подсети обмениваются кадрами через Linux Bridge без маршрутизации между подсетями.</desc>
+<defs>
+<marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#245ca0"/></marker><marker id="blue-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#245ca0"/></marker>
+<marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#168578"/></marker><marker id="green-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#168578"/></marker>
+<marker id="purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#7156a3"/></marker><marker id="purple-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#7156a3"/></marker>
+<marker id="amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#a96015"/></marker><marker id="amber-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#a96015"/></marker>
+<marker id="gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#56728f"/></marker><marker id="gray-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#56728f"/></marker>
+</defs>
+<rect width="1200" height="410" rx="22" fill="#f6f9fd"/>
+<g font-family="Arial, DejaVu Sans, sans-serif">
+<text x="600" y="47" text-anchor="middle" font-size="30" font-weight="700" fill="#152b44">Обмен внутри одной bridge-сети (L2)</text>
+<rect x="55" y="75" width="1090" height="285" rx="14" fill="#ffffff" stroke="#56728f" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="600" y="104" text-anchor="middle" font-size="20" font-weight="700" fill="#152b44">Одна подсеть: 172.18.0.0/16 (пример)</text>
+<rect x="110" y="125" width="330" height="82" rx="14" fill="#e2f5ee" stroke="#168578" stroke-width="2"/>
+<text x="275.0" y="161.0" text-anchor="middle" font-size="22" font-weight="700" fill="#152b44">Nginx</text>
+<text x="275.0" y="188.0" text-anchor="middle" font-size="17" font-weight="400" fill="#152b44">eth0 · 172.18.0.2</text>
+<rect x="760" y="125" width="330" height="82" rx="14" fill="#eaf1ff" stroke="#245ca0" stroke-width="2"/>
+<text x="925.0" y="161.0" text-anchor="middle" font-size="22" font-weight="700" fill="#152b44">Node.js</text>
+<text x="925.0" y="188.0" text-anchor="middle" font-size="17" font-weight="400" fill="#152b44">eth0 · 172.18.0.3</text>
+<rect x="125" y="267" width="950" height="65" rx="14" fill="#eaf1ff" stroke="#245ca0" stroke-width="2"/>
+<text x="600.0" y="306.5" text-anchor="middle" font-size="22" font-weight="700" fill="#152b44">Linux Bridge · коммутация по MAC-адресам</text>
+<path d="M275 207 V281 H925 V207" fill="none" stroke="#168578" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#green)"/>
+<text x="300" y="243" text-anchor="middle" font-size="17" font-weight="400" fill="#152b44">veth</text>
+<text x="950" y="243" text-anchor="middle" font-size="17" font-weight="400" fill="#152b44">veth</text>
+<text x="600" y="387" text-anchor="middle" font-size="18" font-weight="400" fill="#245ca0">Для обычного обмена в одной подсети не нужен переход через IP-шлюз.</text>
+</g></svg>

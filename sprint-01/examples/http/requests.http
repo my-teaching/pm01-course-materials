@@ -1,0 +1,20 @@
+### Проверка состояния (GET) — основной стенд
+GET http://127.0.0.1:8080/api/health
+
+### Текущая компания и вариант
+GET http://127.0.0.1:8080/api/info
+
+### Все заявки текущего варианта
+GET http://127.0.0.1:8080/api/tickets
+
+### Создание заявки — замените unit_code на СВОЙ код!
+POST http://127.0.0.1:8080/api/tickets
+Content-Type: application/json
+
+{"title":"Учебная заявка","unit_code":"TS-11","category":"Оборудование","priority":"normal"}
+
+### Изменение статуса — замените 123 на полученный id!
+PATCH http://127.0.0.1:8080/api/tickets/123/status
+Content-Type: application/json
+
+{"status":"in_progress"}
