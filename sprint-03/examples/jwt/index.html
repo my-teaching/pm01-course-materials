@@ -1,0 +1,36 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>От входа к профилю</title>
+<style>body{max-width:48rem;margin:2rem auto;font:18px/1.6 system-ui;padding:1rem}button,input{padding:.5rem;margin:.25rem;font:inherit}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eff5f5;padding:1rem}</style>
+<h1>От входа к профилю</h1><p>Используйте вымышленные данные. Сначала откройте профиль без входа. Затем зарегистрируйтесь, войдите и запросите тот же профиль ещё раз.</p>
+<label>Учебное имя <input id="nameField" value="student"></label><label>Учебный пароль <input id="passwordField" type="password" autocomplete="off"></label>
+<p><button data-path="/profile">Открыть профиль</button><button data-path="/register">Регистрация</button><button data-path="/login">Вход</button><button id="forget">Убрать токен из вкладки</button></p><pre id="result" aria-live="polite">Здесь появятся метод, путь и ответ сервера.</pre>
+<script>
+let token;
+const result = document.querySelector('#result');
+async function request(path) {
+  const options = {headers: {}};
+  if (path === '/profile') {
+    if (token) options.headers.Authorization = 'Bearer ' + token;
+  } else {
+    options.method = 'POST';
+    options.headers['Content-Type'] = 'application/json';
+    options.body = JSON.stringify({username: document.querySelector('#nameField').value,
+      password: document.querySelector('#passwordField').value});
+  }
+  const response = await fetch(path, options);
+  const data = await response.json();
+  let output = JSON.stringify(data, null, 2);
+  if (data.token) {
+    token = data.token;
+    const [header, payload, mac] = token.split('.');
+    const read = part => JSON.parse(atob(part.replace(/-/g,'+').replace(/_/g,'/')));
+    output = 'Заголовок: ' + JSON.stringify(read(header)) + '\nДанные: ' +
+      JSON.stringify(read(payload)) + '\nПроверочная часть: ' + mac +
+      '\nТеперь откройте профиль. Проверку выполняет сервер.';
+  }
+  result.textContent = (options.method || 'GET') + ' ' + path + ' → ' + response.status + '\n' + output;
+}
+for (const button of document.querySelectorAll('[data-path]')) {
+  button.onclick = () => request(button.dataset.path).catch(() => { result.textContent = 'Проверьте, запущен ли сервер в терминале.'; });
+}
+document.querySelector('#forget').onclick = () => { token = undefined; result.textContent = 'Следующий запрос уйдёт без токена.'; };
+</script></html>
