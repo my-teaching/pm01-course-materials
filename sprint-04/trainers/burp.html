@@ -1,0 +1,87 @@
+<!doctype html><html lang="ru"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>*{box-sizing:border-box}body{margin:auto;max-width:980px;padding:24px;color:#172d4c;background:#f4f7fb;font:17px/1.5 system-ui}header{color:#805000;font-weight:bold}h1{font-size:clamp(24px,4vw,36px);line-height:1.16}h2{font-size:20px}a{color:#185379}button,select,textarea{font:inherit;padding:10px 14px;border:1px solid #9faec2;color:#12304c;background:white;border-radius:8px;max-width:100%}button{cursor:pointer}button:hover,button:focus{background:#ffdf97}textarea{width:100%}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.55 monospace}#result{color:white;background:#122942;border-left:7px solid #f4bc48;padding:20px;min-height:120px}#ui{display:flex;gap:10px;flex-wrap:wrap;align-items:center}section{border-radius:14px;background:white;padding:18px;margin:18px 0}details{margin:18px 0}summary{cursor:pointer}small{color:#42576b}</style><title>Burp Suite и история HTTP</title><header>ПМ.01　 /　 Дополнительное занятие　 /　 10</header><h1>Burp Suite и история HTTP</h1><p>Найдите две записи tickets с кодом 200 и сравните тела ответов.</p>
+<section><div id="ui"></div><pre id="result" aria-live="polite"></pre><button onclick="location.reload()">Сначала</button>　<a href="index.html">Каталог</a></section><details open><summary>Ход опыта</summary><pre id="history"></pre></details><small>Учебная модель. Данные не покидают браузер. Для каталога нужна вся папка trainers.</small>
+<script>const id="burp";
+const el=x=>document.getElementById(x), ui=el("ui"), result=el("result"), historyBox=el("history")
+function show(text,note=''){result.textContent=text;if(note)historyBox.textContent=note+'\n'+historyBox.textContent.slice(0,1700)}
+function button(text,action){let b=document.createElement('button');b.textContent=text;b.onclick=action;ui.append(b);return b}
+function select(label,opts,action){let l=document.createElement('label'),s=document.createElement('select');l.textContent=label+' ';for(let x of opts){let o=document.createElement('option');o.textContent=x;s.append(o)}s.onchange=action;l.append(s);ui.append(l);return s}
+function quiz(rows){
+ let ix=0,passed=new Set()
+ function draw(){ui.replaceChildren();let [q,...answers]=rows[ix];show('Случай '+(ix+1)+' из '+rows.length+'   /   Решено '+passed.size+'\n'+q)
+ for(let [txt,why,ok] of answers)button(txt,()=>{if(ok)passed.add(ix);show(q+'\n\n'+(ok?'Верно. ':'Проверьте вывод. ')+why+'\nРешено '+passed.size+' из '+rows.length,(ok?'✓ ':'↻ ')+txt)})
+ button('Дальше',()=>{if(!passed.has(ix))return show(q+'\nВыберите обоснованный ответ, прежде чем продолжать.');if(passed.size===rows.length){show('Готово. Вы разобрали все случаи. Объясните вывод своими словами.');ui.replaceChildren();return}ix=(ix+1)%rows.length;draw()})}
+ draw()
+}
+if(id==='risk') quiz([
+['После переключения на другой вариант список пуст. В исходной базе заявка есть. Что проверить первым?',['Восстановить БД','Запись уже найдена. Сначала установите, какой набор данных запрашивает API.'],['Сопоставить /api/info с компанией и вариантом','Список зависит от двух фильтров. Сначала исключите ошибку выбора.',1]],
+['Health отвечает connected. В inc04 таблица пуста. Что известно?',['Соединение работает, данных в таблице нет','SELECT 1 не проверяет наличие заявок. Сопоставьте базу с контрольной копией.',1],['Заявки точно удалил оператор','Неизвестны ни субъект, ни факт удаления. Целевая база могла быть пустой с начала.']],
+['После восстановления виден ID 42 через 8080. До него проверяли 18081.',['Закрыть инцидент','Сравниваются разные базы.'],['Повторить запрос к 18081 и SQL в inc04','Так до и после относятся к одному и тому же стенду.',1]]])
+if(id==='copies'){
+ let mode=select('Способ',['Инкрементальный','Дифференциальный','Полный'],()=>update()),days=['Вс','Пн','Вт','Ср'],on=new Set([0,1,2,3])
+ function update(){let need=[[0,1,2,3],[0,3],[3]][mode.selectedIndex],missing=need.filter(d=>!on.has(d))
+ show('Доступно: '+days.filter((d,i)=>on.has(i)).join(', ')+'\nТребуется: '+need.map(i=>days[i]).join(' + ')+'\n'+(missing.length?'Не хватает: '+missing.map(i=>days[i]).join(', '):'Состав достаточен. Проверьте целостность и выполните пробное восстановление.'))}
+ days.forEach((v,i)=>button('Убрать / вернуть '+v,()=>{on.has(i)?on.delete(i):on.add(i);update()}));update()
+}
+if(id==='time'){
+ let a=select('Копия',['09:30','09:45','09:50'],()=>update()),b=select('Возврат',['10:21','10:30','10:37'],()=>update())
+ function update(){let age=[30,15,10][a.selectedIndex],dur=[21,30,37][b.selectedIndex]
+ show('Сбой в 10:00. Цели RPO 15 мин, RTO 30 мин.\nВозраст копии '+age+' мин. '+(age<=15?'RPO соблюдён.':'Превышение на '+(age-15)+' мин.')+'\nПростой '+dur+' мин. '+(dur<=30?'RTO соблюдён.':'Опоздание на '+(dur-30)+' мин.')+'\nЗаявка 09:48 '+(age<=12?'вошла в копию.':'отсутствует в копии.'))}update()
+}
+if(id==='integrity'){
+ let inp=document.createElement('textarea');inp.value='ticket=42';inp.setAttribute('aria-label','Текст копии');ui.append(inp);let ref='',old=''
+ async function hash(){let bytes=new TextEncoder().encode(inp.value);let a=await crypto.subtle.digest('SHA-256',bytes);return Array.from(new Uint8Array(a),x=>x.toString(16).padStart(2,'0')).join('')}
+ if(!globalThis.crypto?.subtle)show('Для SHA-256 откройте скачанный HTML в актуальном браузере с Web Crypto.');else{
+ button('Сохранить эталон',async()=>{if(ref)return show('Эталон уже сохранён. Для нового опыта нажмите «Сначала».');old=inp.value;ref=await hash();show('Исходная сумма\n'+ref)})
+ button('Изменить один символ',()=>{inp.value=inp.value.endsWith('3')?inp.value.slice(0,-1)+'2':inp.value.slice(0,-1)+'3';show('Нажмите «Проверить».')})
+ button('Проверить',async()=>{if(!ref)return show('Сначала сохраните эталон.');let v=await hash();show('Эталон\n'+ref+'\nСейчас\n'+v+'\n'+(v===ref?'OK. Байты совпадают с эталоном.':'FAILED. Верните исходный текст и повторите проверку.'))})
+ button('Вернуть исходный текст',()=>{if(ref){inp.value=old;show('Теперь снова проверьте сумму.')}});show('Сохраните эталон и измените текст. Локально вычисляется SHA-256 от UTF-8.')}
+}
+if(id==='restore'){
+ let loaded=false,good=Math.random()<.5?'A':'B',tested=false,sql=false,api=false
+ button('Сверить суммы',()=>{tested=true;show('A.dump: '+(good==='A'?'OK':'FAILED')+'\nB.dump: '+(good==='B'?'OK':'FAILED'),'Эталон получен до сбоя.')})
+ for(let copy of ['A','B'])button('Загрузить '+copy,()=>{if(loaded)return show('База заполнена. Повторная загрузка не нужна.');if(!tested)return show('Сначала проверьте суммы.');if(copy!==good)return show('Эту копию исключили из-за FAILED. База не изменилась.');loaded=true;show('Загрузка в inc04 завершилась с кодом 0. Проверьте обе точки наблюдения.','Восстановлен файл '+copy)})
+ let row='42 / SP-31 / Backup test SP-31 / open'
+ function check(x){show(x+(sql&&api?'\nГотово. Сверены SQL и API восстановленной базы.':''),x)}
+ button('API 8080',()=>check('labdb: '+row+' — исходный сервис.'))
+ button('API 18081',()=>{api=loaded;check('inc04, HTTP 200: '+(loaded?row:'[]'))})
+ button('SQL inc04',()=>{sql=loaded;check('inc04, SQL: '+(loaded?row:'0 строк'))})
+ show('В labdb одна контрольная заявка. Начните со сравнения двух API. Здесь все операции моделируются в памяти.')
+}
+if(id==='transaction'){
+ let db=['open','нет комментария'],draft=null,checkpoint=null
+ function state(msg){show('Другой сеанс: '+db.join(' / ')+'\nВаш сеанс: '+(draft||db).join(' / ')+'\n'+msg,msg)}
+ button('BEGIN',()=>{if(draft)return state('Транзакция уже открыта.');draft=db.slice();state('Начало. Черновик виден вам.')})
+ function step(t,fn){button(t,()=>{if(!draft)return state('Сначала BEGIN. В этой модели все изменения внутри транзакции.');state(fn()||t)})}
+ step('Изменить статус',()=>{draft[0]='resolved'});step('Добавить комментарий',()=>{draft[1]='ремонт закончен'})
+ step('SAVEPOINT',()=>{checkpoint=draft.slice()});step('ROLLBACK TO',()=>{if(!checkpoint)return 'Сначала нужна точка сохранения.';draft=checkpoint.slice();return 'Отменили изменения после точки. Транзакция открыта.'})
+ step('ROLLBACK',()=>{draft=checkpoint=null;return 'Черновик отменён.'});step('COMMIT',()=>{db=draft;draft=checkpoint=null;return 'Изменения видны новому читателю.'});state('Начните с BEGIN.')
+}
+if(id==='parallel'){
+ let a=false,b='нет',rows=['open','open'],target=0
+ function state(msg){show('База: №42 '+rows[0]+', №43 '+rows[1]+'\nA: '+(a?'удерживает №42':'свободен')+'\nB: '+b+'\n'+msg,msg)}
+ button('A меняет №42',()=>{if(b==='пишет №42')return state('Строка у B. Сначала завершите B.');a=true;state('A ещё не подтвердил in_progress.')})
+ button('Чтение из третьего сеанса',()=>state('Обычный SELECT видит №42 = '+rows[0]+'.'))
+ for(let x of [0,1])button('B меняет №'+(42+x),()=>{if(b!=='нет')return state('B уже занят.');target=x;b=a&&!x?'ждёт №42':'пишет №'+(42+x);state(b.startsWith('ждёт')?'Одна строка. Освободите её в A.':'B подготовил resolved и ждёт COMMIT.')})
+ for(let ok of [true,false])button('A '+(ok?'COMMIT':'ROLLBACK'),()=>{if(!a)return state('Нет изменений A.');if(ok)rows[0]='in_progress';a=false;if(b==='ждёт №42')b='пишет №42';state('Строка свободна для B. Изменения B пока не зафиксированы.')})
+ button('B COMMIT',()=>{if(!b.startsWith('пишет'))return state('B ещё не выполнил запись.');rows[target]='resolved';b='нет';state('B подтвердил изменение.')});state('Выберите строку в A, затем проверьте две разные последовательности.')
+}
+if(id==='isolation'){
+ let level=select('Режим A',['Read Uncommitted','Read Committed','Repeatable Read','Serializable'],()=>reset()),db,snap,reads,changed
+ function reset(){db='open';snap=null;reads=[];changed=false;historyBox.textContent='';show('Сеанс A открыл транзакцию. Исходный статус open. Смена режима начинает опыт заново.')}
+ button('A SELECT',()=>{snap=snap||db;let v=level.selectedIndex<2?db:snap;reads.push(v);show('Чтения A: '+reads.join(' / ')+'\n'+(level.selectedIndex<2?'Каждая команда видит свежий снимок.':'Снимок закрепился при первом чтении A.')+'\nВ этом примере A только читает и конфликта сериализации нет.','A читает '+v)})
+ button('B UPDATE',()=>{changed=true;show('B подготовил resolved. A не увидит чужой черновик.','B изменил строку.')})
+ button('B COMMIT',()=>{if(!changed)return show('Сначала измените строку в B.');db='resolved';changed=false;show('B подтвердил resolved. Прочитайте строку из A.','B зафиксировал изменение.')})
+ button('A COMMIT и новая транзакция',()=>{snap=null;reads=[];show('Новый SELECT получит свежий снимок.')});reset()
+}
+if(id==='nmap')quiz([
+['Учебный портал. План: HTTPS. Ведомость: 443/tcp open https.',['Версия сервера доказана','Название службы само по себе не подтверждает версию.'],['Есть признаки доступной службы','Сверьте назначение с владельцем. Вывод согласуется с планом.',1]],
+['Учебный склад. Служба по плану отключена. Наблюдение: filtered.',['Отключение подтверждено','При фильтрации недостаточно данных о состоянии службы.'],['Запросить подтверждение владельца','Укажите точку наблюдения и время. Вопрос остаётся открытым.',1]],
+['Сервис отчётов. По плану он работает, но в ведомости closed.',['Зафиксировать расхождение на время наблюдения','Уточните состояние службы по журналу владельца.',1],['Сервис никогда не запускался','Одного наблюдения для исторического вывода недостаточно.']]])
+if(id==='burp'){
+ let rows=[['10:00','health',{database:'connected'}],['10:01','tickets',{count:0,tickets:[]}],['10:13','tickets',{count:1,tickets:[{id:42}]}]],seen=new Set(),control=[]
+ let s=select('Путь',['Все','tickets','health'],()=>{control.forEach((b,i)=>b.hidden=s.selectedIndex!==0&&rows[i][1]!==['','tickets','health'][s.selectedIndex])})
+ rows.forEach(([tm,path,obj],i)=>control.push(button(tm+' /'+path,()=>{seen.add(i);show('GET /api/'+path+' HTTP/1.1\nHost: demo.invalid\n\nHTTP/1.1 200 OK\nContent-Type: application/json\n\n'+JSON.stringify(obj)+'\n'+['Проверена связь. Где результат чтения таблицы?','Запрос выполнен, но список пуст.','Есть ID 42. Сверьте остальные поля в SQL.'][i],tm+' GET /api/'+path+' 200')})))
+ button('Сравнить ответы',()=>show(seen.has(1)&&seen.has(2)?'HTTP 200 в обоих случаях. Число записей выросло с 0 до 1. Для завершения не хватает проверки полей и SQL.':'Откройте обе записи tickets.'))
+ show('Это статическая учебная история. Выберите строку для просмотра запроса и ответа.')
+}
+</script></html>
